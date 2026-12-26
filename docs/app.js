@@ -149,12 +149,12 @@ function update() {
 }
 function paint(open) {
   const s = S.target, [n, u] = formatDistance(s.d);
-  show("start", false); show("found"); show("near"); $("needle").removeAttribute("hidden"); $("mug").classList.remove("big");
+  show("start", false); show("found"); show("near"); show("where"); $("needle").removeAttribute("hidden"); $("mug").classList.remove("big");
   $("num").textContent = n; $("unit").textContent = u;
   $("name").textContent = s.name;
   $("addr").textContent = [s.address, s.area, s.district].filter((x, i, a) => x && a.indexOf(x) === i).join(", ");
   $("dir").href = `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}`;
-  $("where").textContent = S.me.label ? `Near ${S.me.label}` : "Near you";
+  $("where").textContent = S.me.label ? `Near ${S.me.label}` : "Change area";
   $("dial").setAttribute("aria-label", `${s.name} is ${n} ${u} to the ${compassPoint(s.b)}`);
   paintFix();
   if (open[0].d > 60000) say("No listed shop within 60 km. This list only covers Karnataka so far."); else show("msg", false);
@@ -214,7 +214,7 @@ $("go").onclick = async () => {
   await startCompass();        // iPhone only allows this straight from a tap
   startGps(); stayAwake();
 };
-$("where").onclick = () => { if ($("find").hidden) { openSearch(); $("q").focus(); $("find").scrollIntoView({ block: "center" }); } else show("find", false); };
+$("where").onclick = $("pick").onclick = () => { if ($("find").hidden) { openSearch(); $("q").focus(); $("find").scrollIntoView({ block: "center" }); } else show("find", false); };
 $("gps").onclick = async () => { S.me = null; S.target = null; S.pinned = false; if (S.heading == null) await startCompass(); startGps(); };
 $("q").oninput = search;
 $("find").onsubmit = e => { e.preventDefault(); if (hits[0]) choose(hits[0]); };

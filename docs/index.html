@@ -23,14 +23,13 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="style.css?v=7fd7b414">
+<link rel="stylesheet" href="style.css?v=a84d6817">
 <!-- Chrome, Firefox and Edge on iPhone count the area behind their bottom toolbar as visible -->
-<script>if(/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent))document.documentElement.style.setProperty("--spare","130px")</script>
+<script>if(/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent))document.documentElement.style.setProperty("--spare","122px")</script>
 </head>
 <body>
 <h1>Yenna</h1>
 <main>
-  <button id="where" type="button">Choose an area</button>
   <svg id="dial" viewBox="-200 -200 400 400" role="img" aria-label="Compass">
     <g id="rose"></g>
     <path id="mark" d="M0-180V-153"/>
@@ -41,7 +40,7 @@
   <p id="turn" aria-live="polite">&nbsp;</p>
 
   <div id="start">
-    <div class="info"></div>
+    <div class="info"><button id="pick" type="button">Choose an area</button></div>
     <button id="go" class="main" type="button">Find nearest wine shop</button>
     <p>Ages 21 and over. Your location stays private.</p>
   </div>
@@ -52,6 +51,13 @@
     <p id="fix" hidden></p>
   </div>
 
+  <details id="near" hidden>
+    <summary>Other shops nearby</summary>
+    <ol id="list"></ol>
+    <button id="gone" type="button">This shop isn't there</button>
+    <p id="undo" hidden><span></span> <button type="button">Undo</button></p>
+  </details>
+  <button id="where" type="button" hidden>Change area</button>
   <p id="msg" role="status" hidden></p>
   <form id="find" role="search" hidden>
     <label for="q">Area or town</label>
@@ -60,14 +66,8 @@
     <button id="gps" type="button">Use my location</button>
   </form>
 
-  <details id="near" hidden>
-    <summary>Other shops nearby</summary>
-    <ol id="list"></ol>
-    <button id="gone" type="button">This shop isn't there</button>
-    <p id="undo" hidden><span></span> <button type="button">Undo</button></p>
-  </details>
 </main>
 <footer>Straight-line distance. Shops may have moved or closed. Data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a></footer>
-<script type="module" src="app.js?v=e8803f3b"></script>
+<script type="module" src="app.js?v=852cfa77"></script>
 </body>
 </html>
