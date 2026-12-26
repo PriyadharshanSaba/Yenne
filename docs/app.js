@@ -22,9 +22,9 @@ const S = {
 {
   let r = "";
   for (let a = 0; a < 360; a += 2)
-    r += `<path${a % 30 ? "" : ' class="big"'} d="M0-178V-164" transform="rotate(${a})"/>`;
-  for (let a = 0; a < 360; a += 30) r += `<text class="deg" y="-185" transform="rotate(${a})">${a}</text>`;
-  ["N", "E", "S", "W"].forEach((t, i) => { r += `<text class="pt" y="-134" transform="rotate(${i * 90})">${t}</text>`; });
+    r += `<path${a % 30 ? "" : ' class="big"'} d="M0-198V-183" transform="rotate(${a})"/>`;
+  for (let a = 0; a < 360; a += 30) r += `<text class="deg" y="-165" transform="rotate(${a})">${a}</text>`;
+  ["N", "E", "S", "W"].forEach((t, i) => { r += `<text class="pt" y="-137" transform="rotate(${i * 90})">${t}</text>`; });
   $("rose").innerHTML = r;
 }
 const pose = { rose: 0, needle: 0 };  // degrees on screen, unwrapped so they never spin the long way
