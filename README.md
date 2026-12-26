@@ -1,4 +1,4 @@
-# Yenne
+# Yenna
 
 A compass that points to the nearest wine shop or MRP outlet. Karnataka first.
 
