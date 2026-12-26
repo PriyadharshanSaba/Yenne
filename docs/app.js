@@ -149,7 +149,7 @@ function update() {
 }
 function paint(open) {
   const s = S.target, [n, u] = formatDistance(s.d);
-  show("start", false); show("found"); show("near"); $("needle").removeAttribute("hidden");
+  show("start", false); show("found"); show("near"); $("needle").removeAttribute("hidden"); $("mug").classList.remove("big");
   $("num").textContent = n; $("unit").textContent = u;
   $("name").textContent = s.name;
   $("addr").textContent = [s.address, s.area, s.district].filter((x, i, a) => x && a.indexOf(x) === i).join(", ");

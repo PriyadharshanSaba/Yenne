@@ -16,6 +16,7 @@ button{font:inherit;color:var(--dim);background:none;border:0;min-height:44px;pa
 #rose .deg{font-size:13px;fill:#98989d}#rose .pt{font-size:22px;font-weight:500}
 #mark{stroke:#fff;stroke-width:4;fill:none}
 #needle{fill:#fff}
+#mug{fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transform:translate(0,-51px)}#mug.big{stroke-width:1.5;transform:scale(3.6)}#mug .foam{fill:#fff}
 #num{font-size:58px;font-weight:300;font-variant-numeric:tabular-nums;letter-spacing:-1px}#unit{font-size:19px;fill:#98989d!important}
 #turn{margin-top:12px;color:var(--dim);min-height:1.4em}
 #turn.on{color:#fff;font-weight:600}
