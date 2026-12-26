@@ -20,6 +20,10 @@ button{font:inherit;color:var(--dim);background:none;border:0;min-height:44px;pa
 #mark{stroke:#fff;stroke-width:4;fill:none}
 #needle{fill:#fff}
 #mug{fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transform:translate(0,-51px)}#mug.big{stroke-width:1.5;transform:scale(3.6)}#mug .foam{fill:#fff}
+/* Bubbles rise through the beer and disappear into the foam */
+.fizz circle{fill:#fff;stroke:none;transform:translateY(var(--y));animation:rise var(--t) linear var(--d) infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}18%{opacity:1}82%{opacity:1}100%{transform:translateY(-12.5px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.fizz circle{animation:none}}
 #num{font-size:58px;font-weight:300;font-variant-numeric:tabular-nums;letter-spacing:-1px}#unit{font-size:19px;fill:#98989d!important}
 #turn{margin-top:10px;color:var(--dim);height:22px;line-height:22px;font-size:16px;white-space:nowrap}
 #turn.on{color:#fff;font-weight:600}
