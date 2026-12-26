@@ -1,4 +1,4 @@
-import { mod, turn, distance, bearing, declination, headingFrom, formatDistance, compassPoint } from "./geo.js";
+import { mod, turn, distance, bearing, declination, headingFrom, formatDistance, compassPoint } from "./geo.js?v=a3444ede";
 
 const $ = id => document.getElementById(id);
 const show = (id, on = true) => { $(id).hidden = !on; };

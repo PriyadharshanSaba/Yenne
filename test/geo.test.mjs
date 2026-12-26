@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { stamped } from "../scripts/stamp.mjs";
 import * as g from "../docs/geo.js";
 const near = (a, b, e) => assert.ok(Math.abs(g.turn(a, b)) <= e, `${a} vs ${b}`);
 
@@ -40,4 +41,7 @@ test("shop data is sane", () => {
     assert.ok(r[1] > 11.5 && r[1] < 18.5 && r[2] > 74 && r[2] < 78.7, `inside Karnataka: ${r}`);
     assert.doesNotMatch(r[0], /chit fund|addict|restaurant/i);
   }
+});
+test("css and js links carry current hashes (npm run stamp)", () => {
+  for (const [n, s] of Object.entries(stamped())) assert.equal(readFileSync(new URL(`../docs/${n}`, import.meta.url), "utf8"), s, n);
 });
