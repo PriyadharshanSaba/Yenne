@@ -1,0 +1,1 @@
+{"name":"yenne","private":true,"type":"module","scripts":{"start":"npx serve docs","test":"node --test test/*.test.mjs"}}

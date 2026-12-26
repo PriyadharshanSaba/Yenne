@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Yenne wine shop compass</title>
+<meta name="claude:search" content="A phone compass that points to the nearest wine shop or MRP liquor outlet in Karnataka, India, and shows the distance in kilometres, with a link to directions. Plain black, white and gray, in the style of the iPhone Compass app. Also: liquor shop finder, theka, alcohol store near me.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="A compass that points to the nearest wine shop in Karnataka.">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Yenne wine shop compass</h1>
+<main>
+  <button id="where" type="button">Choose an area</button>
+  <svg id="dial" viewBox="-200 -200 400 400" role="img" aria-label="Compass">
+    <g id="rose"></g>
+    <path id="mark" d="M0-180V-153"/>
+    <g id="needle" hidden><path d="M0-122L21-80L0-90L-21-80Z"/></g>
+    <text id="num" y="14"></text><text id="unit" y="42"></text>
+  </svg>
+  <p id="turn" aria-live="polite">&nbsp;</p>
+
+  <div id="start">
+    <button id="go" class="main" type="button">Find nearest wine shop</button>
+    <p>For ages 21 and over. Your location stays on this phone.</p>
+  </div>
+
+  <div id="found" hidden>
+    <h2 id="name"></h2>
+    <p id="addr"></p>
+    <a id="dir" class="main" target="_blank" rel="noopener">Directions</a>
+    <p id="fix" hidden></p>
+  </div>
+
+  <p id="msg" role="status" hidden></p>
+  <form id="find" role="search" hidden>
+    <label for="q">Area or town</label>
+    <input id="q" type="search" autocomplete="off" placeholder="Indiranagar, Mysuru, Hubballi">
+    <ul id="hits"></ul>
+    <button id="gps" type="button">Use my location</button>
+  </form>
+
+  <details id="near" hidden>
+    <summary>Other shops nearby</summary>
+    <ol id="list"></ol>
+    <button id="gone" type="button">This shop isn't there</button>
+    <p id="undo" hidden><span></span> <button type="button">Undo</button></p>
+  </details>
+</main>
+<footer>Straight-line distance. Shops may have moved or closed. Data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
