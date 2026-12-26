@@ -1,5 +1,5 @@
 // Network first and always revalidated, so updates arrive at once; cache fallback, so it opens with no signal.
-const C = "yenne-2", FILES = ["./", "index.html", "style.css", "app.js", "geo.js", "icon.svg", "manifest.webmanifest", "data/shops.json", "data/places.json"];
+const C = "yenne-3", FILES = ["./", "index.html", "style.css", "app.js", "geo.js", "icon.svg", "manifest.webmanifest", "data/shops.json", "data/dry.json"];
 self.addEventListener("install", e => e.waitUntil(caches.open(C).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "no-cache" })))).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith("yenne-") && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {

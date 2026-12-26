@@ -1,4 +1,5 @@
 raw/
+osm/
 osm.json
 node_modules/
-
+__pycache__/

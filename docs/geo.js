@@ -14,9 +14,22 @@ export function bearing(la1, lo1, la2, lo2) {
   return mod(Math.atan2(Math.sin(d) * Math.cos(q),
     Math.cos(p) * Math.sin(q) - Math.sin(p) * Math.cos(q) * Math.cos(d)) / rad);
 }
-/** Magnetic declination over Karnataka: plane fitted to the World Magnetic Model
- *  for mid-2027, within 0.05 degrees of it across the state. */
-export const declination = (la, lo) => -0.743 + 0.14514 * (la - 15) - 0.02469 * (lo - 76.25);
+/** Magnetic declination over India: cubic fitted to the World Magnetic Model
+ *  for mid-2027, within 0.15 degrees of it from Kanyakumari to Ladakh and Kutch to Arunachal. */
+export function declination(la, lo) {
+  const x = Math.min(38, Math.max(6, la)) - 22, y = Math.min(98, Math.max(67, lo)) - 82;
+  return 0.001295 + x * (0.1228 + x * (0.001496 + x * 6.974e-5)) + y * (-0.04939 + y * (-6.672e-5 - y * 2.696e-5)) +
+    x * y * (-0.007452 - 1.962e-4 * y - 4.161e-5 * x);
+}
+/** Is a point inside a shape made of [lon, lat] rings? Holes count as outside. */
+export function inside(rings, la, lo) {
+  let hit = false;
+  for (const r of rings) for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+    const [x1, y1] = r[i], [x2, y2] = r[j];
+    if ((y1 > la) !== (y2 > la) && lo < (x2 - x1) * (la - y1) / (y2 - y1) + x1) hit = !hit;
+  }
+  return hit;
+}
 
 /** Compass heading from W3C orientation angles (absolute frame).
  *  Uses the phone's top edge while it lies flat and blends to the back camera

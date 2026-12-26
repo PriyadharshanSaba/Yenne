@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Yenna</title>
-<meta name="claude:search" content="A phone compass that points to the nearest wine shop or MRP liquor outlet in Karnataka, India, and shows the distance in kilometres, with a link to directions. Plain black, white and gray, in the style of the iPhone Compass app, with a small beer mug in the dial. Also: liquor shop finder, theka, alcohol store near me.">
+<meta name="claude:search" content="A phone compass that points to the nearest wine shop or MRP liquor outlet anywhere in India, and shows the distance in kilometres, with a link to directions. Plain black, white and gray, in the style of the iPhone Compass app, with a small beer mug in the dial. Also: liquor shop finder, theka, alcohol store near me.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Nearest Wine Store">
 <meta property="og:type" content="website">
@@ -23,7 +23,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="style.css?v=a267623b">
+<link rel="stylesheet" href="style.css?v=96ce49f6">
 <!-- Chrome, Firefox and Edge on iPhone count the area behind their bottom toolbar as visible -->
 <script>if(/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent))document.documentElement.style.setProperty("--spare","114px")</script>
 </head>
@@ -42,13 +42,28 @@
   <div id="start">
     <div class="info"><button id="pick" type="button">Choose an area</button></div>
     <button id="go" class="main" type="button">Find nearest wine shop</button>
-    <p>Ages 21 and over. Your location stays private.</p>
+    <p>For people of legal drinking age. Your location stays private.</p>
   </div>
 
   <div id="found" hidden>
     <div class="info"><h2 id="name"></h2><p id="addr"></p></div>
     <a id="dir" class="main" target="_blank" rel="noopener">Directions</a>
-    <p id="fix" hidden></p>
+    <button id="motion" type="button" hidden>Turn on compass</button>
+    <p id="fix" class="how" hidden></p>
+    <a id="more" class="link" target="_blank" rel="noopener" hidden>Look for a closer shop on Google Maps</a>
+  </div>
+
+  <div id="dry" hidden>
+    <div class="info"><h2></h2><p>There are no open wine shops here.</p></div>
+    <button id="pick3" class="main" type="button">Choose another area</button>
+  </div>
+
+  <div id="off" hidden>
+    <div class="info"><h2></h2><p></p></div>
+    <a class="main" href="https://www.google.com/maps/search/?api=1&query=wine+shop+near+me" target="_blank" rel="noopener">Open Google Maps</a>
+    <button id="retry" type="button">Turn on location</button>
+    <p id="how" class="how" hidden></p>
+    <button id="pick2" type="button">Choose an area instead</button>
   </div>
 
   <details id="near" hidden>
@@ -61,13 +76,13 @@
   <p id="msg" role="status" hidden></p>
   <form id="find" role="search" hidden>
     <label for="q">Area or town</label>
-    <input id="q" type="search" autocomplete="off" placeholder="Indiranagar, Mysuru, Hubballi">
+    <input id="q" type="search" autocomplete="off" placeholder="Indiranagar, Pune, Kochi">
     <ul id="hits"></ul>
     <button id="gps" type="button">Use my location</button>
   </form>
 
 </main>
-<footer>Straight-line distance. Shops may have moved or closed. Data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a></footer>
-<script type="module" src="app.js?v=1e9bb581"></script>
+<footer>Straight-line distance. Shops may have moved or closed. Data © <a href="https://github.com/reclaimchennai/tasmac-ledger" target="_blank" rel="noopener">TASMAC, Reclaim Chennai</a>, <a href="https://excise.cg.nic.in" target="_blank" rel="noopener">CSMCL</a>, <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a></footer>
+<script type="module" src="app.js?v=fd53905d"></script>
 </body>
 </html>
