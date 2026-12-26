@@ -10,8 +10,8 @@
 <meta property="og:site_name" content="Yenna">
 <meta property="og:title" content="Yenna">
 <meta property="og:description" content="Nearest Wine Store">
-<meta property="og:url" content="https://pdlabs.in/yenna/">
-<meta property="og:image" content="https://pdlabs.in/yenna/preview.png">
+<meta property="og:url" content="https://pdlabs.in/yenne/">
+<meta property="og:image" content="https://pdlabs.in/yenne/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A wine bottle as the needle of a compass">
@@ -24,6 +24,8 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="style.css">
+<!-- Chrome, Firefox and Edge on iPhone count the area behind their bottom toolbar as visible -->
+<script>if(/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent))document.documentElement.style.setProperty("--spare","130px")</script>
 </head>
 <body>
 <h1>Yenna</h1>
@@ -39,8 +41,9 @@
   <p id="turn" aria-live="polite">&nbsp;</p>
 
   <div id="start">
-    <div class="info"><p>For ages 21 and over. Your location stays on this phone.</p></div>
+    <div class="info"></div>
     <button id="go" class="main" type="button">Find nearest wine shop</button>
+    <p>Ages 21 and over. Your location stays private.</p>
   </div>
 
   <div id="found" hidden>
