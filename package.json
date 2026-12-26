@@ -6,5 +6,8 @@
     "start": "npx serve docs",
     "test": "node --test test/*.test.mjs",
     "stamp": "node scripts/stamp.mjs"
+  },
+  "devDependencies": {
+    "opening_hours": "3.16.0"
   }
 }

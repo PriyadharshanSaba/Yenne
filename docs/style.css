@@ -10,9 +10,9 @@ button{font:inherit;color:var(--dim);background:none;border:0;min-height:44px;pa
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
 #where,#pick{font-size:15px}#pick{align-self:center;min-height:42px!important}
 /* The compass is the page: full width less a slim margin, and only ever smaller if the button would leave the screen.
-   138px = the lines and button under it. --spare is room below the button: some phone browsers report
+   159px = the lines and button under it. --spare is room below the button: some phone browsers report
    a height that includes their own bottom toolbar. Vector only, so it stays sharp at every angle. */
-#dial{--vh:100vh;--w:min(100% + 8px,max(180px,var(--vh) - 138px - var(--spare,90px)));display:block;width:var(--w);margin:12px calc((100% - var(--w))/2) 0;overflow:visible;shape-rendering:geometricPrecision;text-rendering:geometricPrecision;user-select:none;-webkit-user-select:none}
+#dial{--vh:100vh;--w:min(100% + 8px,max(180px,var(--vh) - 159px - var(--spare,90px)));display:block;width:var(--w);margin:12px calc((100% - var(--w))/2) 0;overflow:visible;shape-rendering:geometricPrecision;text-rendering:geometricPrecision;user-select:none;-webkit-user-select:none}
 @supports(height:1svh){#dial{--vh:100svh}}
 #dial text{fill:#fff;text-anchor:middle;font-family:inherit}
 #rose path{stroke:#8e8e93;stroke-width:1}#rose .big{stroke:#fff;stroke-width:2}
@@ -24,14 +24,17 @@ button{font:inherit;color:var(--dim);background:none;border:0;min-height:44px;pa
 .fizz circle{fill:#fff;stroke:none;transform:translateY(var(--y));animation:rise var(--t) linear var(--d) infinite}
 @keyframes rise{0%{transform:translateY(0);opacity:0}18%{opacity:1}82%{opacity:1}100%{transform:translateY(-12.5px);opacity:0}}
 @media(prefers-reduced-motion:reduce){.fizz circle{animation:none}}
+/* No alcohol sold here, or not today: everything gray and the mug crossed out */
+#slash{display:none;stroke-width:6;stroke-linecap:round}#slash .gap{stroke:#000;stroke-width:18}
+.dry #mug.big,.dry #slash{stroke:#737373}.dry #mug.big .foam{fill:#737373;stroke:#737373}.dry #mug.big~#slash{display:block}.dry .fizz{display:none}
 /* Compass or location is off: the dial steps back */
 #rose,#mark{transition:opacity .3s}.off #rose,.off #mark{opacity:.3}
 #num{font-size:58px;font-weight:300;font-variant-numeric:tabular-nums;letter-spacing:-1px}#unit{font-size:19px;fill:#98989d!important}
 #turn{margin-top:10px;color:var(--dim);height:22px;line-height:22px;font-size:16px;white-space:nowrap}
 #turn.on{color:#fff;font-weight:600}
-/* Same height on both screens, so the main button never moves */
-.info{height:42px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.info>*{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;flex:none}
+/* Room for three lines, and the same on every screen, so the main button never moves */
+.info{height:63px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.info>*,#why>*{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;flex:none}.info>#why{display:block}
 #start p{margin-top:5px;font-size:13px;line-height:18px;color:var(--dim);text-wrap:balance}
 h2{margin:0;font-size:18px;font-weight:600;line-height:22px;overflow-wrap:anywhere}
 #addr{color:var(--dim);font-size:14px;line-height:20px}
@@ -50,8 +53,10 @@ li button{display:flex;width:100%;justify-content:space-between;align-items:cent
 li small{display:block;font-size:14px;color:var(--dim)}
 li b{flex:none;font-weight:400;color:var(--dim);font-variant-numeric:tabular-nums}
 li [aria-pressed=true]{font-weight:600}
-summary{min-height:48px;display:flex;align-items:center;justify-content:center;color:var(--dim);cursor:pointer;margin-top:8px;list-style:none}
-summary::-webkit-details-marker{display:none}
+#all{display:flex;align-items:center;justify-content:center;width:240px;height:44px;margin:8px auto 0;border-radius:12px;border:1px solid #48484a;color:#fff;font-size:15px}
+.closed,.closed b{color:var(--dim)}
+#hours{font-size:15px;line-height:21px;min-height:21px}
+#note{margin-top:8px;font-size:13px;color:#fff;max-width:330px;text-wrap:balance}#sources{margin-top:14px;font-size:13px}
 footer{padding:20px;font-size:13px;text-align:center;color:#8e8e93}footer a{color:inherit}
 /* Phone on its side: dial left, everything else right */
 @media(orientation:landscape) and (max-height:480px){

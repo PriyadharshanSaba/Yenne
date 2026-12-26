@@ -1,0 +1,1 @@
+{"fields":["name","type","lat","lon","area","city","region","address","certainty","hours"],"hours":[],"rows":[["Wine Shop","wine_shop",25.31049,72.6348,"","Jalore","IN-RJ","","exact",null],["JaNgu Wine Shop","wine_shop",25.96361,72.86189,"","Jodhpur","IN-RJ","Dhundhara Rd","exact",null]]}

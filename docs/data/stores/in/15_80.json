@@ -1,0 +1,1 @@
+{"fields":["name","type","lat","lon","area","city","region","address","certainty","hours"],"hours":[],"rows":[["Kalyani Wines","wine_shop",15.49547,80.04881,"","Prakasam","IN-AP","","exact",null],["Wine shop","wine_shop",15.78043,80.30645,"","Bapatla","IN-AP","","exact",null],["Wine shop","wine_shop",15.7823,80.30529,"","Bapatla","IN-AP","","exact",null]]}

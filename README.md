@@ -1,38 +1,82 @@
-# Yenna
+# Yenne
 
-A compass that points to the nearest wine shop or MRP outlet, anywhere in India.
+A compass that points to the nearest open store selling alcohol. In India that is a wine shop or MRP outlet; in Germany also supermarkets, drinks stores, kiosks and petrol stations; in New Zealand bottle stores and supermarkets.
+
+Where every piece of data comes from, and how sure we are of it: [DATA-SOURCES.md](DATA-SOURCES.md).
+
+Late at night it points to the nearest one still open and says the rest seem closed. **View all nearby stores** lists the closed ones too, for anyone who wants to try their luck.
 
 Static site, no server or build step. Everything in `docs/` is the app.
 
     npm start    # serve locally
-    npm test     # maths and data checks
+    npm run stamp && npm test
+    python3 -m unittest discover test    # the data pipeline; needs npm install once
 
 Phones only give a page GPS and compass access over **https**, so test on a phone from a deployed copy. Any static host works.
 
+## How the app is built
+
+`docs/src/` has four layers. Each knows only the ones above it in this table, and a test checks that.
+
+| Layer | What is in it |
+| --- | --- |
+| `domain` | The things and their rules: `Store`, `OpeningHours`, `Region`, `Country`, `Location`, `CalendarDay`, `Area`. No browser code |
+| `application` | What the app does: `FindStores`, `SearchAreas`, `HiddenStores` |
+| `adapters` | Turns files into entities (`Json…Repository`) and results into words (`Presenter`) |
+| `platform` | The browser: compass, GPS, dial, screen, taps |
+
+`docs/app.js` puts them together. A `Store` has a name, type, location, area, city, state (and through it the country), address, certainty and opening hours, and answers `statusAt(moment)`.
+
+Stores are cut into map tiles (`docs/data/stores/`), so a phone loads only what is near it. Tiles it has seen work offline.
+
+## Opening hours
+
+Each store's hours carry how we know them:
+
+| Basis | Meaning | In the app |
+| --- | --- | --- |
+| `listed` | Published for this store on OpenStreetMap | "Open until 22:00" |
+| `usual` | Germany and New Zealand, none listed: when at least 3 in 4 stores of the same brand, or of the same kind in that state, are open | "Likely open until 22:00" |
+| `permitted` | India, none listed: the hours the state allows | "Likely open until 10 PM" |
+| `unverified` | The same, but we found no published rule for the state: a cautious guess, and the app says so | "Likely open until 8 PM" |
+
+The rules of each state or council are in `data/regions/`, with how strong each is. In New Zealand the council's limit always cuts a store's hours. Where sources disagree the narrower hours are used. They were checked in December 2026 from reports and summaries, mostly not from the legal texts. When a law changes, edit a line there and run `python3 -m pipeline.update_rules`.
+
+On a dry day the compass turns gray, the mug is crossed out and the screen names the day and says when stores open again. Dry days and public holidays that fall on a fixed date or follow Easter are known. Dry days that a state announces year by year (elections, festivals on the lunar calendar) are not.
+
 ## Data
 
-    pip install pyarrow duckdb shapely
-    python3 scripts/fetch_overture.py raw              # Overture Maps places and boundaries
-    scripts/fetch_osm.sh osm                           # OpenStreetMap shops; run again to fill gaps
-    python3 scripts/mine_nearby.py raw data/nearby-india.json
-    python3 scripts/build_shops.py raw docs/data osm/*.json
-    npm test
+    pip install pyarrow duckdb shapely && npm install && apt install osmium-tool
+    for c in in de nz; do python3 pipeline/sources/fetch_overture.py $c raw/$c; done
+    pipeline/sources/extract_osm.sh india-latest.osm.pbf in osm/in.geojsonseq       # country files from download.geofabrik.de
+    pipeline/sources/extract_osm.sh germany-latest.osm.pbf de osm/de.geojsonseq
+    pipeline/sources/extract_osm.sh new-zealand-latest.osm.pbf nz osm/nz.geojsonseq
+    python3 -m pipeline.india.mine_nearby raw/in data/nearby-india.json
+    python3 -m pipeline.build raw osm        # about a minute
+    npm run stamp && npm test
+
+The build writes `data/yenne.sqlite`, the database with every country, rule, store, opening time and area, and then exports `docs/data/` from it for the phones. `python3 -m pipeline.export` repeats only the export. To look inside:
+
+    sqlite3 data/yenne.sqlite "select name, city, opens, closes from store_hours where region = 'NZ-wellington' and day = 5 limit 10"
 
 | File | What it does |
 | --- | --- |
-| `scripts/rules.py` | Decides from a name, map category and state whether something is a take-away liquor shop. Drops bars, wineries, cafes, country-liquor shops and lookalikes |
-| `scripts/build_shops.py` | Applies the rules, drops town-centre default pins, merges duplicates, writes `docs/data/` |
-| `scripts/mine_nearby.py` | Finds shops no map lists because a neighbour gives them as a landmark in its address |
-| `scripts/build_official.py` | Turns state government lists into `data/official-shops.json` |
+| `pipeline/entities.py` | `Store`, `OpeningHours`, `Area` and the rest |
+| `pipeline/database.py`, `export.py` | The database, and the app's files made from it |
+| `pipeline/mapped_stores.py`, `usual_hours.py` | Shared by Germany and New Zealand: stores from map tags, and hours for those that list none |
+| `pipeline/india/shop_rules.py` | Decides from a name, map category and state whether something is a take-away liquor shop. Drops bars, wineries, cafes, country-liquor shops and lookalikes |
+| `pipeline/india/candidates.py`, `duplicates.py` | Gather shops from every source, then merge the ones that are the same |
+| `pipeline/india/mine_nearby.py` | Finds shops no map lists because a neighbour gives them as a landmark in its address |
+| `pipeline/india/build_official.py` | Turns state government lists into `data/official-shops.json` |
+| `pipeline/germany/store_rules.py`, `new_zealand/store_rules.py` | Decide from map tags what sells alcohol, and where New Zealand's licensing trusts rule supermarkets out |
+| `pipeline/sources/opening_hours.mjs` | Turns OpenStreetMap opening hours into a plain week |
 | `data/added-shops.json` | Shops people told us about. Always kept. Add one here and rebuild |
 | `data/nearby-shops.json` | Karnataka's landmark shops, checked by hand |
 
-Each shop has a kind: `shop`, `msil`, `unconfirmed` (weak evidence, or a neighbour's position) or `approx` (known only by locality, so the app searches the map instead of giving directions).
-
 **State lists.** Tamil Nadu uses only TASMAC's own list of open shops, so other map entries there are left out. Chhattisgarh's list (CSMCL) names localities without positions; about 4 in 10 could be placed with certainty. Kerala's list fills in Bevco outlets missing from the map. We found no usable list for the other states.
 
-**Dry states.** Bihar, Gujarat, Nagaland and Mizoram are in `DRY` in `rules.py`. Nothing is listed there and the app says so. If a law changes, edit that line and rebuild.
+**Dry states.** Bihar, Gujarat, Nagaland and Mizoram are in `DRY` in `shop_rules.py`. Nothing is listed there and the app says so. If a law changes, edit that line and rebuild.
 
-Compass correction in `docs/geo.js` is fitted for mid-2027; refit it every few years.
+Compass correction in `docs/src/domain/heading.js` is fitted for mid-2027; refit it every few years.
 
 Credit required: © OpenStreetMap contributors (ODbL), Overture Maps Foundation (CDLA Permissive 2.0), TASMAC and TNGIS via [Reclaim Chennai's TASMAC Ledger](https://github.com/reclaimchennai/tasmac-ledger) (MIT, copy of the notice in `data/TASMAC-LICENSE`), CSMCL, Kerala State Beverages Corporation.

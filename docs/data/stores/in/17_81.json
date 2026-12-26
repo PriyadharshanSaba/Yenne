@@ -1,0 +1,1 @@
+{"fields":["name","type","lat","lon","area","city","region","address","certainty","hours"],"hours":[],"rows":[["Wine shop","wine_shop",17.07776,81.6596,"","East Godavari","IN-AP","","exact",null],["Government Liquor Shop","government",17.811,81.383,"","Sukma","IN-CG","Konta","approximate",null]]}

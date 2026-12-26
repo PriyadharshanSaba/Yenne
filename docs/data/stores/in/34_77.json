@@ -1,0 +1,1 @@
+{"fields":["name","type","lat","lon","area","city","region","address","certainty","hours"],"hours":[],"rows":[["Wine shop","wine_shop",34.15248,77.57605,"","Leh","IN-LA","Leh","exact",null],["Wine shop","wine_shop",34.16375,77.58495,"","Leh","IN-LA","","exact",null]]}

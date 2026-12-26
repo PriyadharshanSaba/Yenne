@@ -1,0 +1,1 @@
+{"fields":["name","type","lat","lon","area","city","region","address","certainty","hours"],"hours":[],"rows":[["Beer Shop","wine_shop",25.2467,79.13434,"","Jhansi","IN-UP","Bada Bazar Road, Nakhrali","unconfirmed",null],["Rimjhim model shop","wine_shop",25.25982,79.13825,"","Jhansi","IN-UP","","exact",null]]}

@@ -1,0 +1,1 @@
+{"fields":["name","type","lat","lon","area","city","region","address","certainty","hours"],"hours":[],"rows":[["Kulbhushan Beer Shop","wine_shop",18.44366,75.83415,"","Dharashiv","IN-MH","","exact",null],["Dosti Wines","wine_shop",18.7375,75.31404,"","Ahilyanagar","IN-MH","Beed Road,jamkhed","exact",null]]}

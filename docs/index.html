@@ -2,87 +2,118 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Yenna</title>
-<meta name="claude:search" content="A phone compass that points to the nearest wine shop or MRP liquor outlet anywhere in India, and shows the distance in kilometres, with a link to directions. Plain black, white and gray, in the style of the iPhone Compass app, with a small beer mug in the dial. Also: liquor shop finder, theka, alcohol store near me.">
+<title>Yenne</title>
+<meta name="claude:search" content="A phone compass that points to the nearest open store selling alcohol, anywhere in India, Germany or New Zealand: wine shops and MRP outlets, bottle stores, supermarkets, drinks stores, kiosks and petrol stations. Shows the distance, opening hours and a link to directions. Plain black, white and gray, in the style of the iPhone Compass app, with a small beer mug in the dial. Also: liquor shop finder, theka, alcohol store near me.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Nearest Wine Store">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Yenna">
-<meta property="og:title" content="Yenna">
+<meta property="og:site_name" content="Yenne">
+<meta property="og:title" content="Yenne">
 <meta property="og:description" content="Nearest Wine Store">
 <meta property="og:url" content="https://pdlabs.in/yenne/">
-<meta property="og:image" content="https://pdlabs.in/yenne/preview.png">
+<meta property="og:image" content="https://pdlabs.in/yenne/preview.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A wine bottle as the needle of a compass">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="apple-mobile-web-app-title" content="Yenna">
+<meta name="apple-mobile-web-app-title" content="Yenne">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="style.css?v=96ce49f6">
+<link rel="stylesheet" href="style.css?v=c7b06409">
 <!-- Chrome, Firefox and Edge on iPhone count the area behind their bottom toolbar as visible -->
 <script>if(/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent))document.documentElement.style.setProperty("--spare","114px")</script>
 </head>
 <body>
-<h1>Yenna</h1>
+<h1>Yenne</h1>
 <main>
   <svg id="dial" viewBox="-200 -200 400 400" role="img" aria-label="Compass">
     <g id="rose"></g>
     <path id="mark" d="M0-200V-177"/>
     <g id="needle" hidden><path d="M0-128L23-83L0-94L-23-83Z"/></g>
     <g id="mug" class="big"><path d="M-9-5V11q0 2 2 2H5q2 0 2-2V-5M7-1h3.500q3 0 3 3v3q0 3-3 3H7"/><g class="fizz"><circle cx="-5.6" cy="10.3" r="1.05" style="--t:2.6s;--d:-0.3s;--y:-9px"/><circle cx="-2.6" cy="10.3" r="0.8" style="--t:2.1s;--d:-1.5s;--y:-4px"/><circle cx="-0.6" cy="10.3" r="1.25" style="--t:3.1s;--d:-2.2s;--y:-7.5px"/><circle cx="2" cy="10.3" r="0.75" style="--t:2.3s;--d:-0.8s;--y:-1.5px"/><circle cx="4" cy="10.3" r="1.05" style="--t:2.8s;--d:-1.9s;--y:-10px"/></g><path class="foam" d="M-9-4q-3-1-3-4t4-3.500q1-3.500 5-3.500 3 0 4 2 5-1 6 2.500 3 .5 3 3.500 0 3-3 3z"/></g>
+    <g id="slash"><path class="gap" d="M-50 50L50-50"/><path d="M-50 50L50-50"/></g>
     <text id="num" y="14"></text><text id="unit" y="42"></text>
   </svg>
   <p id="turn" aria-live="polite">&nbsp;</p>
 
   <div id="start">
     <div class="info"><button id="pick" type="button">Choose an area</button></div>
-    <button id="go" class="main" type="button">Find nearest wine shop</button>
+    <button id="go" class="main" type="button">Find nearest open store</button>
     <p>For people of legal drinking age. Your location stays private.</p>
   </div>
 
   <div id="found" hidden>
-    <div class="info"><h2 id="name"></h2><p id="addr"></p></div>
+    <div class="info"><h2 id="name"></h2><p id="hours"></p><p id="addr"></p></div>
     <a id="dir" class="main" target="_blank" rel="noopener">Directions</a>
+    <p id="note" class="how" role="status" hidden></p>
     <button id="motion" type="button" hidden>Turn on compass</button>
     <p id="fix" class="how" hidden></p>
-    <a id="more" class="link" target="_blank" rel="noopener" hidden>Look for a closer shop on Google Maps</a>
+    <a id="more" class="link" target="_blank" rel="noopener" hidden>Look for a closer store on Google Maps</a>
   </div>
 
   <div id="dry" hidden>
-    <div class="info"><h2></h2><p>There are no open wine shops here.</p></div>
+    <div class="info"><h2 id="ban"></h2><div id="why"></div></div>
     <button id="pick3" class="main" type="button">Choose another area</button>
   </div>
 
   <div id="off" hidden>
     <div class="info"><h2></h2><p></p></div>
-    <a class="main" href="https://www.google.com/maps/search/?api=1&query=wine+shop+near+me" target="_blank" rel="noopener">Open Google Maps</a>
+    <a class="main" href="https://www.google.com/maps/search/?api=1&query=liquor+store+near+me" target="_blank" rel="noopener">Open Google Maps</a>
     <button id="retry" type="button">Turn on location</button>
     <p id="how" class="how" hidden></p>
     <button id="pick2" type="button">Choose an area instead</button>
   </div>
 
-  <details id="near" hidden>
-    <summary>Other shops nearby</summary>
+  <button id="all" type="button" aria-expanded="false" aria-controls="near" hidden>View all nearby stores</button>
+  <div id="near" hidden>
     <ol id="list"></ol>
-    <button id="gone" type="button">This shop isn't there</button>
+    <p id="sources" class="how" hidden></p>
+    <button id="gone" type="button">This store isn't there</button>
     <p id="undo" hidden><span></span> <button type="button">Undo</button></p>
-  </details>
+  </div>
   <button id="where" type="button" hidden>Change area</button>
   <p id="msg" role="status" hidden></p>
   <form id="find" role="search" hidden>
     <label for="q">Area or town</label>
-    <input id="q" type="search" autocomplete="off" placeholder="Indiranagar, Pune, Kochi">
+    <input id="q" type="search" autocomplete="off" placeholder="Indiranagar, Berlin, Auckland">
     <ul id="hits"></ul>
     <button id="gps" type="button">Use my location</button>
   </form>
 
 </main>
-<footer>Straight-line distance. Shops may have moved or closed. Data © <a href="https://github.com/reclaimchennai/tasmac-ledger" target="_blank" rel="noopener">TASMAC, Reclaim Chennai</a>, <a href="https://excise.cg.nic.in" target="_blank" rel="noopener">CSMCL</a>, <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a></footer>
-<script type="module" src="app.js?v=fd53905d"></script>
+<footer>Straight-line distance. Stores may have moved, closed or changed their hours. Data © <a href="https://github.com/reclaimchennai/tasmac-ledger" target="_blank" rel="noopener">TASMAC, Reclaim Chennai</a>, <a href="https://excise.cg.nic.in" target="_blank" rel="noopener">CSMCL</a>, <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a></footer>
+<!--modules-->
+<link rel="modulepreload" href="src/adapters/browser-storage.js?v=78a9a7ae">
+<link rel="modulepreload" href="src/adapters/json-area-repository.js?v=1fc4b474">
+<link rel="modulepreload" href="src/adapters/json-region-repository.js?v=4c3183fd">
+<link rel="modulepreload" href="src/adapters/json-store-repository.js?v=a29b77e1">
+<link rel="modulepreload" href="src/adapters/map-links.js?v=d3ff6561">
+<link rel="modulepreload" href="src/adapters/presenter.js?v=cad17ea8">
+<link rel="modulepreload" href="src/application/find-stores.js?v=cf686458">
+<link rel="modulepreload" href="src/application/hidden-stores.js?v=4bafdfdd">
+<link rel="modulepreload" href="src/application/search-areas.js?v=8b9c7414">
+<link rel="modulepreload" href="src/domain/area.js?v=05a438ef">
+<link rel="modulepreload" href="src/domain/calendar.js?v=c954af00">
+<link rel="modulepreload" href="src/domain/country.js?v=5b41cb55">
+<link rel="modulepreload" href="src/domain/geodesy.js?v=3ba3f3aa">
+<link rel="modulepreload" href="src/domain/heading.js?v=d6470b32">
+<link rel="modulepreload" href="src/domain/location.js?v=adacea1c">
+<link rel="modulepreload" href="src/domain/opening-hours.js?v=b17bb9f9">
+<link rel="modulepreload" href="src/domain/region.js?v=584ca687">
+<link rel="modulepreload" href="src/domain/store.js?v=aa824b2b">
+<link rel="modulepreload" href="src/platform/area-search.js?v=1efdfa9d">
+<link rel="modulepreload" href="src/platform/compass-sensor.js?v=bd81755e">
+<link rel="modulepreload" href="src/platform/controller.js?v=4212d969">
+<link rel="modulepreload" href="src/platform/device.js?v=5c6946b9">
+<link rel="modulepreload" href="src/platform/dial.js?v=9f087c67">
+<link rel="modulepreload" href="src/platform/dom.js?v=22148274">
+<link rel="modulepreload" href="src/platform/position-sensor.js?v=dd857677">
+<link rel="modulepreload" href="src/platform/screen.js?v=7ab8e650">
+<!--/modules-->
+<script type="module" src="app.js?v=36743323"></script>
 </body>
 </html>
