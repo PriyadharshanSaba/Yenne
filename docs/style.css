@@ -9,10 +9,10 @@ button{font:inherit;color:var(--dim);background:none;border:0;min-height:44px;pa
 .main{display:flex;align-items:center;justify-content:center;width:240px;height:44px;margin:6px auto 0;font-size:16px;border-radius:12px;background:#fff;color:#000;font-weight:600;text-decoration:none}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
 #where,#pick{font-size:15px}#pick{align-self:center;min-height:42px!important}
-/* The compass is the page: edge to edge, and only ever smaller if the button would leave the screen.
-   122px = the lines and button under it. --spare is room below the button: some phone browsers report
+/* The compass is the page: full width less a slim margin, and only ever smaller if the button would leave the screen.
+   138px = the lines and button under it. --spare is room below the button: some phone browsers report
    a height that includes their own bottom toolbar. Vector only, so it stays sharp at every angle. */
-#dial{--vh:100vh;--w:min(100% + 40px,max(180px,var(--vh) - 122px - var(--spare,90px)));display:block;width:var(--w);margin:2px calc((100% - var(--w))/2) 0;overflow:visible;shape-rendering:geometricPrecision;text-rendering:geometricPrecision;user-select:none;-webkit-user-select:none}
+#dial{--vh:100vh;--w:min(100% + 8px,max(180px,var(--vh) - 138px - var(--spare,90px)));display:block;width:var(--w);margin:12px calc((100% - var(--w))/2) 0;overflow:visible;shape-rendering:geometricPrecision;text-rendering:geometricPrecision;user-select:none;-webkit-user-select:none}
 @supports(height:1svh){#dial{--vh:100svh}}
 #dial text{fill:#fff;text-anchor:middle;font-family:inherit}
 #rose path{stroke:#8e8e93;stroke-width:1}#rose .big{stroke:#fff;stroke-width:2}
@@ -21,7 +21,7 @@ button{font:inherit;color:var(--dim);background:none;border:0;min-height:44px;pa
 #needle{fill:#fff}
 #mug{fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transform:translate(0,-51px)}#mug.big{stroke-width:1.5;transform:scale(3.6)}#mug .foam{fill:#fff}
 #num{font-size:58px;font-weight:300;font-variant-numeric:tabular-nums;letter-spacing:-1px}#unit{font-size:19px;fill:#98989d!important}
-#turn{margin-top:4px;color:var(--dim);height:22px;line-height:22px;font-size:16px;white-space:nowrap}
+#turn{margin-top:10px;color:var(--dim);height:22px;line-height:22px;font-size:16px;white-space:nowrap}
 #turn.on{color:#fff;font-weight:600}
 /* Same height on both screens, so the main button never moves */
 .info{height:42px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
@@ -48,5 +48,5 @@ footer{padding:20px;font-size:13px;text-align:center;color:#8e8e93}footer a{colo
 @media(orientation:landscape) and (max-height:480px){
 main{max-width:760px;display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-content:start}
 main>*{grid-column:2}#where{justify-self:center}#find{margin-top:8px}
-#dial{--w:min(100%,var(--vh) - 12px);grid-column:1;grid-row:1/span 9;align-self:start}
+#dial{--w:min(100%,var(--vh) - 24px);grid-column:1;grid-row:1/span 9;align-self:start}
 #turn{margin-top:32px}}
