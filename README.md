@@ -44,6 +44,8 @@ The rules of each state or council are in `data/regions/`, with how strong each 
 
 On a dry day the compass turns gray, the mug is crossed out and the screen names the day and says when stores open again. Dry days and public holidays that fall on a fixed date or follow Easter are known. Dry days that a state announces year by year (elections, festivals on the lunar calendar) are not.
 
+Outside the countries covered, the compass gives way to a message that says where Yenne works. The borders are drawn about 2 km wide, so nobody inside is turned away by a rough GPS fix.
+
 ## Data
 
     pip install pyarrow duckdb shapely && npm install && apt install osmium-tool

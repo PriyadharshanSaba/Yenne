@@ -16,10 +16,10 @@ const HERE = new Location(0, 0), NOON = new Date("2027-01-13T12:00Z"), NIGHT = n
 const at = (id, metres, hours = null, extra = {}) => new Store({ id, name: id, type: StoreType.WINE_SHOP, city: "C", location: new Location(0, metres / 111195), region: country.region("A"),
   openingHours: hours && OpeningHours.parse(hours, Basis.LISTED), ...extra });
 const memory = () => { const m = {}; return { get: (k, f) => m[k] ?? f, set: (k, v) => { m[k] = v; } }; };
-function finder(stores, { dry = null, hidden = new HiddenStores(memory()) } = {}) {
+function finder(stores, { dry = null, isCovered = true, hidden = new HiddenStores(memory()) } = {}) {
   const asked = [];
   const storeRepository = { within: async (place, radius) => { asked.push(radius); return stores.filter(s => place.distanceTo(s.location) <= radius); } };
-  return { asked, hidden, find: r => new FindStores({ storeRepository, regionRepository: { dryRegionAt: async () => dry }, hiddenStores: hidden }).execute({ location: HERE, instant: NOON, ...r }) };
+  return { asked, hidden, find: r => new FindStores({ storeRepository, regionRepository: { countries: async () => new Map([["in", country]]), countryAt: async () => isCovered ? country : null, dryRegionAt: async () => dry }, hiddenStores: hidden }).execute({ location: HERE, instant: NOON, ...r }) };
 }
 const evening = [at("a", 100), at("b", 200), at("c", 300), at("late", 900, "600-1500")];
 
@@ -74,6 +74,12 @@ test("dry states point at nothing", async () => {
   assert.deepEqual([r.outcome, r.dryRegion, r.target], [Outcome.DRY, "Bihar", null]);
 });
 
+test("a country without data points at nothing, however near a store is, and says where the app works", async () => {
+  const f = finder(evening, { isCovered: false }), r = await f.find();
+  assert.deepEqual([r.outcome, r.target, r.nearby, f.asked], [Outcome.ABROAD, null, [], []]);
+  assert.deepEqual(new Presenter().abroad(r.covered), { title: "Yenne isn't here yet", text: "It covers India." });
+  assert.equal(new Presenter().abroad(["India", "Germany", "New Zealand"].map(name => ({ name }))).text, "It covers India, Germany and New Zealand.");
+});
 test("a dry day points at nothing, names the day and says when stores open again", async () => {
   const dry = new Country({ code: "in", name: "India", timeZone: "UTC", searchPhrase: "wine shop", dryDays: { "10-02": "Gandhi Jayanti" }, regions: [
     { code: "A", name: "Astate", permittedHours: OpeningHours.parse("600-1320", Basis.PERMITTED) }] }).region("A");

@@ -17,7 +17,7 @@ All of it is stored in `data/yenne.sqlite`. Each store there has a `source`: `os
 | --- | --- | --- | --- |
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) | Stores, names, addresses, opening hours | see each country | ODbL 1.0 |
 | [Overture Maps](https://overturemaps.org), places | Stores that OpenStreetMap lacks | release 2026-12-16.0 | CDLA Permissive 2.0 |
-| Overture Maps, divisions | Borders and names of states, cities and neighbourhoods | release 2026-12-16.0 | ODbL 1.0 |
+| Overture Maps, divisions | Borders of countries (simplified, about 2 km wide), and borders and names of states, cities and neighbourhoods | release 2026-12-16.0 | ODbL 1.0 |
 | World Magnetic Model 2025 | Compass correction, fitted for mid-2027 | WMM2025 | public domain |
 
 The ODbL asks two things: credit OpenStreetMap (the app's footer does), and offer a database made from it under the same licence. So anyone may ask for or reuse `data/yenne.sqlite` under the ODbL.

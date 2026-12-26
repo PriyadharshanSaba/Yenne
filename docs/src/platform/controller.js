@@ -1,4 +1,4 @@
-import { Outcome } from "../application/find-stores.js?v=cf686458";
+import { Outcome } from "../application/find-stores.js?v=db635366";
 import { CompassSensor } from "./compass-sensor.js?v=bd81755e";
 import { stayAwake } from "./device.js?v=5c6946b9";
 import { $, show } from "./dom.js?v=22148274";
@@ -64,10 +64,11 @@ export class Controller {
   /* ---------- showing ---------- */
   #paint() {
     const { outcome, target, nearby } = this.#result, { areaName } = this.#place;
-    this.dial.crossOut(this.#isDry);
+    this.dial.crossOut(this.#isDry); this.dial.showFace(outcome !== Outcome.ABROAD);
     if (!target) {
       this.#view = null; this.dial.clear();
-      if (outcome === Outcome.DRY) this.screen.showDry(this.presenter.dryState(this.#result.dryRegion));
+      if (outcome === Outcome.ABROAD) this.screen.showAbroad(this.presenter.abroad(this.#result.covered));
+      else if (outcome === Outcome.DRY) this.screen.showDry(this.presenter.dryState(this.#result.dryRegion));
       else if (outcome === Outcome.DRY_DAY) this.screen.showDry(this.presenter.dryDay(this.#result), nearby.map(n => this.presenter.row(n)), this.presenter.sources(nearby));
       else this.screen.say("No stores found.");
       this.#paintTrust(); return this.#aim();
@@ -93,15 +94,15 @@ export class Controller {
   #locationOff(problem) {
     if (this.#place?.areaName) return;
     this.#forget(); this.#problem = problem;
-    this.dial.clear(); this.dial.crossOut(false); this.dial.dim(true);
+    this.dial.clear(); this.dial.crossOut(false); this.dial.showFace(true); this.dial.dim(true);
     this.screen.showLocationOff(problem, this.#asked.location);
   }
 
   /* ---------- taps ---------- */
-  #followPosition() { this.screen.showSearching(); this.position.start(); }
+  #followPosition() { this.dial.showFace(true); this.screen.showSearching(); this.position.start(); }
   #listen() {
     $("go").onclick = async () => { await this.compass.start(); this.#followPosition(); stayAwake(); };
-    for (const id of ["where", "pick", "pick2", "pick3"]) $(id).onclick = () => this.areaSearch.toggle();
+    for (const id of ["where", "pick", "pick2", "pick3", "pick4"]) $(id).onclick = () => this.areaSearch.toggle();
     $("gps").onclick = async () => {
       this.#forget();
       if (this.compass.heading === null) await this.compass.start();

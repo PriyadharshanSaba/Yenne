@@ -27,6 +27,13 @@ button{font:inherit;color:var(--dim);background:none;border:0;min-height:44px;pa
 /* No alcohol sold here, or not today: everything gray and the mug crossed out */
 #slash{display:none;stroke-width:6;stroke-linecap:round}#slash .gap{stroke:#000;stroke-width:18}
 .dry #mug.big,.dry #slash{stroke:#737373}.dry #mug.big .foam{fill:#737373;stroke:#737373}.dry #mug.big~#slash{display:block}.dry .fizz{display:none}
+/* A country without data: the message takes the place of the compass, and the button stays where it was */
+.bare #rose,.bare #mark{display:none}.bare #mug.big{transform:translate(0,-32px) scale(3.6)}
+#abroad{--h:100vh;position:relative}@supports(height:1svh){#abroad{--h:100svh}}
+#abroad .info{overflow:visible;justify-content:flex-end}
+#abroad .info>*{display:block;overflow:visible;text-wrap:balance}
+#abroad h2{font-size:clamp(28px,calc(var(--h)*.08),46px);line-height:1.09;font-weight:700;letter-spacing:-.026em;max-width:7.5em;margin:0 auto}
+#abroad .info p{margin:12px 0 calc(var(--h)*.08);font-size:clamp(16px,calc(var(--h)*.032),19px);line-height:1.37;max-width:15em;align-self:center}
 /* Compass or location is off: the dial steps back */
 #rose,#mark{transition:opacity .3s}.off #rose,.off #mark{opacity:.3}
 #num{font-size:58px;font-weight:300;font-variant-numeric:tabular-nums;letter-spacing:-1px}#unit{font-size:19px;fill:#98989d!important}
@@ -38,7 +45,7 @@ button{font:inherit;color:var(--dim);background:none;border:0;min-height:44px;pa
 #start p{margin-top:5px;font-size:13px;line-height:18px;color:var(--dim);text-wrap:balance}
 h2{margin:0;font-size:18px;font-weight:600;line-height:22px;overflow-wrap:anywhere}
 #addr{color:var(--dim);font-size:14px;line-height:20px}
-.how{font-size:14px;line-height:1.4;color:var(--dim);max-width:320px;margin:4px auto 6px}#motion,#retry,#pick2,#more{display:block;margin:0 auto;font-size:15px}#motion,#retry{color:#fff}
+.how{font-size:14px;line-height:1.4;color:var(--dim);max-width:320px;margin:4px auto 6px}#motion,#retry,#pick2,#pick4,#more{display:block;margin:0 auto;font-size:15px}#motion,#retry{color:#fff}
 #more{color:var(--dim);line-height:44px;text-decoration:none}
 .info p{color:var(--dim);font-size:14px;line-height:20px}
 #msg{margin-top:14px;font-size:14px;color:var(--dim)}#msg{font-size:15px;color:#fff}
@@ -63,4 +70,5 @@ footer{padding:20px;font-size:13px;text-align:center;color:#8e8e93}footer a{colo
 main{max-width:760px;display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-content:start}
 main>*{grid-column:2}#where{justify-self:center}#find{margin-top:8px}
 #dial{--w:min(100%,var(--vh) - 24px);grid-column:1;grid-row:1/span 9;align-self:start}
-#turn{margin-top:32px}}
+#turn{margin-top:32px}
+.bare #mug.big{transform:scale(3.6)}#abroad .info p{margin-bottom:12px}#abroad h2{max-width:none}}

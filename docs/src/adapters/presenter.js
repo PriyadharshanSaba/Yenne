@@ -1,4 +1,4 @@
-import { Outcome, OPEN_REACH } from "../application/find-stores.js?v=cf686458";
+import { Outcome, OPEN_REACH } from "../application/find-stores.js?v=db635366";
 import { compassPoint } from "../domain/geodesy.js?v=3ba3f3aa";
 import { Basis } from "../domain/opening-hours.js?v=b17bb9f9";
 import { Certainty, StoreType } from "../domain/store.js?v=aa824b2b";
@@ -40,6 +40,9 @@ export class Presenter {
     return "";
   }
 
+  /** @param {Country[]} covered the countries the app has data for */
+  abroad(covered) { return { title: "Yenne isn't here yet", text: `It covers ${sentenceList(covered.map(c => c.name))}.` }; }
+
   dryState(regionName) { return { title: `${regionName} is a dry state`, lines: ["Selling alcohol is against the law here."] }; }
 
   dryDay({ dryDay, nearby: [{ store, status }] }) {
@@ -72,6 +75,7 @@ export class Presenter {
 }
 
 const typeOf = store => store.country.typeMatters ? TYPE[store.type] : "";
+const sentenceList = names => names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
 const listOf = (...parts) => parts.filter((part, i) => part && parts.indexOf(part) === i).join(", ");
 
 export function describeStatus(status, { uses24HourClock }) {

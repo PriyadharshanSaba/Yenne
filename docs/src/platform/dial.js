@@ -26,6 +26,8 @@ export class Dial {
   }
   showNeedle(on) { $("needle").toggleAttribute("hidden", !on); }
   dim(on) { $("dial").classList.toggle("off", on); }
+  /** Without its face, only the mug is left. */
+  showFace(on) { $("dial").classList.toggle("bare", !on); }
   /** A mug with a line through it: no alcohol here today. */
   crossOut(on) { $("dial").classList.toggle("dry", on); }
   describe(text) { $("dial").setAttribute("aria-label", text); }

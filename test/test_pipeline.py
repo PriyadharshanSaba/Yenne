@@ -80,11 +80,11 @@ class India(unittest.TestCase):
 class Storage(unittest.TestCase):
     def test_database_gives_back_what_it_was_given(self):
         rules = {"code": "de", "name": "Germany", "timeZone": "Europe/Berlin", "regions": [{"code": "DE-HE", "name": "Hesse"}]}
-        data = CountryData(rules, [store(50.1, LISTED("600-1320,1380-1500|" * 7)), store(50.2)], [Area("A", "B", 50, 8, 3, True)], {"Dry": [[[1, 2]]]})
+        data = CountryData(rules, [store(50.1, LISTED("600-1320,1380-1500|" * 7)), store(50.2)], [Area("A", "B", 50, 8, 3, True)], {"Dry": [[[1, 2]]]}, [[[3, 4]]])
         with tempfile.TemporaryDirectory() as folder:
             database = Database(f"{folder}/x.sqlite"); database.save([data])
             loaded, = database.load()
-        self.assertEqual((loaded.rules, loaded.stores, loaded.areas, loaded.dry_outlines), (data.rules, data.stores, data.areas, data.dry_outlines))
+        self.assertEqual((loaded.rules, loaded.stores, loaded.areas, loaded.dry_outlines, loaded.outline), (data.rules, data.stores, data.areas, data.dry_outlines, data.outline))
 
     def test_tiles(self):
         read = lambda path: json.loads(pathlib.Path(path).read_text())

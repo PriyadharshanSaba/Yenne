@@ -24,7 +24,7 @@ export function stamped() {
   // All modules at once instead of one import after another
   const preload = Object.keys(modules).filter(n => n !== "app.js").sort().map(n => `<link rel="modulepreload" href="${n}?v=${hash(modules[n])}">`).join("\n");
   html = html.replace(/<!--modules-->[\s\S]*<!--\/modules-->/, `<!--modules-->\n${preload}\n<!--/modules-->`);
-  const files = ["./", "index.html", "style.css", ...Object.keys(modules).sort(), "icon.svg", "manifest.webmanifest", "data/countries.json", "data/dry.json", "data/stores/index.json"];
+  const files = ["./", "index.html", "style.css", ...Object.keys(modules).sort(), "icon.svg", "manifest.webmanifest", "data/countries.json", "data/borders.json", "data/dry.json", "data/stores/index.json"];
   const worker = read("sw.js").replace(/FILES = \[[\s\S]*?\]/, `FILES = ${JSON.stringify(files)}`);
   return { ...modules, "index.html": html, "sw.js": worker };
 }

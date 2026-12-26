@@ -20,6 +20,7 @@ def export(countries, out):
     write_stores(out, {c.rules["code"]: c.stores for c in countries})
     write(f"{out}/countries.json", [{**c.rules, "regions": [{k: v for k, v in r.items() if k not in PRIVATE} for r in c.rules["regions"]]} for c in countries])
     write(f"{out}/dry.json", {name: rings for c in countries for name, rings in c.dry_outlines.items()})
+    write(f"{out}/borders.json", {c.rules["code"]: c.outline for c in countries})
     for c in countries:
         for kind, areas in (("towns", [a for a in c.areas if a.is_town]), ("hoods", [a for a in c.areas if not a.is_town])):
             if areas: write_areas(f"{out}/areas/{c.rules['code']}-{kind}.json", areas)

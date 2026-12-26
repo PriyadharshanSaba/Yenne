@@ -84,6 +84,19 @@ test("dry states: outlines are right and no shop is listed inside", async () => 
   for (const s of india) assert.equal(await where(s.location.lat, s.location.lon), null, s.name);
   assert.equal(Object.keys(dry).length, 4);
 });
+test("borders: neighbours are abroad, and every store and area is inside its own country", async () => {
+  const where = async (lat, lon) => (await regions.countryAt({ lat, lon }))?.code ?? null;
+  const home = { in: [[28.61, 77.21], [8.08, 77.55], [34.16, 77.58], [11.67, 92.74], [10.57, 72.64], [23.83, 91.28]], de: [[52.52, 13.4], [54.18, 7.89], [47.7, 8.69], [47.593, 7.62]], nz: [[-36.85, 174.76], [-46.9, 168.13], [-43.95, -176.56]] };
+  for (const [code, places] of Object.entries(home)) for (const [lat, lon] of places) assert.equal(await where(lat, lon), code, `${lat},${lon}`);
+  const abroad = { Singapore: [1.3, 103.83], Kathmandu: [27.72, 85.32], Lahore: [31.55, 74.34], Dhaka: [23.81, 90.41], Colombo: [6.93, 79.86], Thimphu: [27.47, 89.64], Vienna: [48.21, 16.37], Strasbourg: [48.573, 7.752],
+    Basel: [47.55, 7.59], Zurich: [47.37, 8.54], Innsbruck: [47.27, 11.4], Copenhagen: [55.68, 12.57], Sydney: [-33.87, 151.21], London: [51.5, -.12], "New York": [40.71, -74] };
+  for (const [name, [lat, lon]] of Object.entries(abroad)) assert.equal(await where(lat, lon), null, name);
+  const atSea = new Set(["Insel Lütje Hörn", "Küstengewässer einschließlich Anteil am Festlandsockel"]);        // a sandbank nobody lives on, and open water
+  for (const { name, country, location } of all) assert.equal(await where(location.lat, location.lon), country.code, name);
+  for (const file of ["in-towns", "in-hoods", "de-towns", "de-hoods", "nz-towns"]) {
+    for (const [name, , lat, lon] of read(`areas/${file}.json`).rows) if (!atSea.has(name)) assert.equal(await where(lat, lon), file.slice(0, 2), `${file} ${name}`);
+  }
+});
 test("area search data lines up", () => {
   for (const file of ["in-towns", "in-hoods", "de-towns", "de-hoods", "nz-towns"]) {
     const { where, rows } = read(`areas/${file}.json`);

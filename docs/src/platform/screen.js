@@ -1,11 +1,11 @@
-import { formatDistance } from "../adapters/presenter.js?v=cad17ea8";
+import { formatDistance } from "../adapters/presenter.js?v=8e61aab7";
 import { compassPoint, shortestTurn } from "../domain/geodesy.js?v=3ba3f3aa";
 import { CompassState } from "./compass-sensor.js?v=bd81755e";
 import { HOW_TO_ALLOW } from "./device.js?v=5c6946b9";
 import { $, element, fill, setText, show } from "./dom.js?v=22148274";
 import { PositionProblem } from "./position-sensor.js?v=dd857677";
 
-const PANELS = ["start", "found", "dry", "off"];
+const PANELS = ["start", "found", "dry", "off", "abroad"];
 const ARRIVED = 25, LOCALITY = 1500;      // metres
 const UNSURE_COMPASS = 20, ROUGH_FIX = 100;
 
@@ -43,6 +43,12 @@ export class Screen {
     fill("why", ...lines.filter(Boolean).map(line => element("p", line)));
     show("all", rows.length > 0);
     this.#fillList(rows, null, sources);
+    this.say("");
+  }
+
+  showAbroad({ title, text }) {
+    this.#showPanel("abroad");
+    setText("nohere", title); setText("covers", text);
     this.say("");
   }
 
@@ -89,7 +95,10 @@ export class Screen {
     setText("turn", text);
   }
 
-  showSearching() { this.#setTurn("Finding you"); }
+  showSearching() {
+    if (!$("abroad").hidden) this.#showPanel("start");       // its message covers the line below
+    this.#setTurn("Finding you");
+  }
   say(text) { setText("msg", text); show("msg", !!text); }
   toggleList(on = $("near").hidden) {
     show("near", on); $("all").setAttribute("aria-expanded", on);

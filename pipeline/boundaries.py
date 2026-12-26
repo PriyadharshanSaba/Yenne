@@ -21,6 +21,9 @@ class Layer:
         return found
 
 
+REACH, DETAIL = .02, .005       # degrees, about 2 km and 500 m
+
+
 class Boundaries:
     def __init__(self, raw_dir, country):
         table = pq.read_table(f"{raw_dir}/areas.parquet", columns=["geometry", "subtype", "class", "region", "country", "names"])
@@ -32,3 +35,10 @@ class Boundaries:
     def layer(self, subtypes, label=lambda a: a["names"]["primary"], keep=lambda a: True):
         chosen = [a for a in self.areas if a["subtype"] in subtypes and keep(a)]
         return Layer([label(a) for a in chosen], [shapely.from_wkb(a["geometry"]) for a in chosen])
+
+    def country_outline(self):
+        """The whole country as [lon, lat] rings, for telling people elsewhere that it isn't covered.
+        Drawn about 2 km wide of the border, so nobody inside is ever turned away: not on a pier, nor by a rough GPS fix."""
+        country = shapely.union_all([shapely.simplify(shape, DETAIL / 2).buffer(REACH, quad_segs=2) for shape in self.regions.shapes])
+        country = shapely.simplify(country, DETAIL)
+        return [[[round(x, 3), round(y, 3)] for x, y in ring.coords] for part in getattr(country, "geoms", [country]) for ring in (part.exterior, *part.interiors)]

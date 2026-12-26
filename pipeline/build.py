@@ -5,7 +5,7 @@ usage: python3 -m pipeline.build RAW_DIR OSM_DIR [OUT_DIR]
 RAW_DIR  in/, de/ and nz/ from sources/fetch_overture.py
 OSM_DIR  in.geojsonseq, de.geojsonseq and nz.geojsonseq from sources/extract_osm.sh
 """
-import collections, json, os, sys
+import collections, dataclasses, json, os, sys
 from concurrent.futures import ProcessPoolExecutor
 from pipeline.areas import AreaIndex
 from pipeline.boundaries import Boundaries
@@ -49,7 +49,7 @@ def build_country(code, raw, osm):
     unknown = {s.region for s in data.stores} - {r["code"] for r in rules["regions"]}
     if unknown: raise SystemExit(f"data/regions/{code}.json has no rules for {sorted(unknown)}")
     report(data, stats)
-    return data
+    return dataclasses.replace(data, outline=boundaries.country_outline())
 
 def report(data, stats):
     listed = sum(s.hours is not None and s.hours.basis is Basis.LISTED for s in data.stores)

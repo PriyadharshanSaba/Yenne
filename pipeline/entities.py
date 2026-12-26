@@ -69,3 +69,4 @@ class CountryData:
     stores: list[Store]
     areas: list[Area]
     dry_outlines: dict = field(default_factory=dict)       # {state: rings of [lon, lat]}, where selling is banned
+    outline: list = field(default_factory=list)            # rings of [lon, lat] around the whole country, a little wide

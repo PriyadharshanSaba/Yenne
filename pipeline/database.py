@@ -15,6 +15,7 @@ create table store (id integer primary key, country text not null references cou
 create table area (id integer primary key, country text not null references country, name text not null, within text not null, lat real not null, lon real not null,
   weight integer not null, is_town integer not null);
 create table dry_outline (country text not null references country, name text not null, rings text not null, primary key (country, name));
+create table country_outline (country text primary key references country, rings text not null);                      -- a little wide of the border
 create index store_by_place on store (country, region, city);
 create view store_hours as select s.id, s.name, s.city, s.region, o.day, printf('%02d:%02d', o.opens / 60, o.opens % 60) as opens,
   printf('%02d:%02d', o.closes / 60 % 24, o.closes % 60) as closes, w.basis from store s join schedule w on w.id = s.schedule join opening_span o on o.schedule = w.id;
@@ -51,6 +52,7 @@ class Database:
         db.executemany("insert into area (country, name, within, lat, lon, weight, is_town) values (?, ?, ?, ?, ?, ?, ?)",
                        [(code, a.name, a.within, a.lat, a.lon, a.weight, a.is_town) for a in sorted(data.areas, key=lambda a: (not a.is_town, a.weight, a.name, a.within, a.lat))])
         db.executemany("insert into dry_outline values (?, ?, ?)", [(code, name, _json(rings)) for name, rings in data.dry_outlines.items()])
+        db.execute("insert into country_outline values (?, ?)", (code, _json(data.outline)))
 
     def _schedule_id(self, db, hours):
         known = db.execute("select id from schedule where week = ? and basis = ?", (hours.week, hours.basis.value)).fetchone()
@@ -73,4 +75,5 @@ class Database:
         areas = [Area(*row[:5], bool(row[5])) for row in db.execute("select name, within, lat, lon, weight, is_town from area where country = ? order by id", (code,))]
         regions = [json.loads(r) for r, in db.execute("select rules from region where country = ? order by rowid", (code,))]
         outlines = {name: json.loads(rings) for name, rings in db.execute("select name, rings from dry_outline where country = ? order by rowid", (code,))}
-        return CountryData({**rules, "regions": regions}, stores, areas, outlines)
+        outline, = db.execute("select rings from country_outline where country = ?", (code,)).fetchone()
+        return CountryData({**rules, "regions": regions}, stores, areas, outlines, json.loads(outline))

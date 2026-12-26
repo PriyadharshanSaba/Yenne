@@ -2,7 +2,7 @@ import { distance, shortestTurn } from "../domain/geodesy.js?v=3ba3f3aa";
 import { Location } from "../domain/location.js?v=adacea1c";
 import { OpeningHours } from "../domain/opening-hours.js?v=b17bb9f9";
 import { Store } from "../domain/store.js?v=aa824b2b";
-import { once } from "./json-region-repository.js?v=4c3183fd";
+import { once } from "./json-region-repository.js?v=573bf113";
 
 /**
  * Stores, cut into map tiles so a phone loads only what is near it.

@@ -16,6 +16,7 @@ export const Outcome = Object.freeze({
   CHOSEN: "chosen",             // the store the person picked
   DRY: "dry",                   // the law bans alcohol here
   DRY_DAY: "dry_day",           // the law bans it today
+  ABROAD: "abroad",             // a country the app has no data for
   NONE: "none",
 });
 
@@ -32,8 +33,8 @@ export class NearbyStore {
 
 /**
  * Finds the store to point at, and the ones around it.
- * Ports: storeRepository.within(location, radius) and regionRepository.dryRegionAt(location),
- * hiddenStores.has(id).
+ * Ports: storeRepository.within(location, radius), regionRepository.countries(), .countryAt(location) and
+ * .dryRegionAt(location), hiddenStores.has(id).
  */
 export class FindStores {
   constructor({ storeRepository, regionRepository, hiddenStores }) {
@@ -44,6 +45,9 @@ export class FindStores {
 
   /** @param {{location, instant: Date, previousId?: string, chosenId?: string}} request */
   async execute({ location, instant, previousId = null, chosenId = null }) {
+    if (!await this.regionRepository.countryAt(location)) {
+      return { outcome: Outcome.ABROAD, covered: [...(await this.regionRepository.countries()).values()], target: null, nearby: [] };
+    }
     const dryRegion = await this.regionRepository.dryRegionAt(location);
     if (dryRegion) return { outcome: Outcome.DRY, dryRegion, target: null, nearby: [] };
 
