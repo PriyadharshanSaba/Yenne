@@ -51,7 +51,7 @@ class AreaIndex:
 
     def add_district_centres(self):
         """A district whose own name is not on the map as a town (Thrissur, Gwalior): use its busiest spot."""
-        cells = [k for k, n in self.busy.items() if n >= 8]
+        cells = sorted(k for k, n in self.busy.items() if n >= 8)       # so that a tie always ends the same way
         lons, lats, peaks = [(b + .5) * CELL for _, b in cells], [(a + .5) * CELL for a, _ in cells], {}
         for cell, lon, lat, district, region in zip(cells, lons, lats, self.districts.name_at(lons, lats), self.regions.name_at(lons, lats)):
             if district and region and self._around(*cell) > peaks.get((district, region), (0,))[0]: peaks[district, region] = (self._around(*cell), lon, lat)

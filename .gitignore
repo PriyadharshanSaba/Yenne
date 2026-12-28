@@ -3,3 +3,4 @@ osm/
 osm.json
 node_modules/
 __pycache__/
+reports/

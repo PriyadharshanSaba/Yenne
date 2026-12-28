@@ -48,14 +48,17 @@ Outside the countries covered, the compass gives way to a message that says wher
 
 ## Data
 
-    pip install pyarrow duckdb shapely && npm install && apt install osmium-tool
-    for c in in de nz; do python3 pipeline/sources/fetch_overture.py $c raw/$c; done
-    pipeline/sources/extract_osm.sh india-latest.osm.pbf in osm/in.geojsonseq       # country files from download.geofabrik.de
-    pipeline/sources/extract_osm.sh germany-latest.osm.pbf de osm/de.geojsonseq
-    pipeline/sources/extract_osm.sh new-zealand-latest.osm.pbf nz osm/nz.geojsonseq
-    python3 -m pipeline.india.mine_nearby raw/in data/nearby-india.json
-    python3 -m pipeline.build raw osm        # about a minute
-    npm run stamp && npm test
+Once: `pip install pyarrow duckdb shapely && npm install`, and install `osmium-tool` (`apt install osmium-tool` or `brew install osmium-tool`). Then, whenever the data should be fresh:
+
+    python3 -m pipeline.refresh
+
+It downloads what is newer (Geofabrik's OpenStreetMap files, the latest Overture release, the government lists), builds in a temporary copy, compares, tests, and only then updates the project. A failed run changes nothing but `raw/`, `osm/` and `reports/`. It stops when a region loses more than 5% of its stores, which usually means a broken source. Every store that opened, closed, moved or changed its hours is in `reports/<date>.csv`. It never commits or pushes: read the report, then do that yourself.
+
+To run it on a schedule, for example Sundays at 9:10, add this with `crontab -e`:
+
+    10 9 * * 0  cd /path/to/yenne && mkdir -p reports && PATH=/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin python3 -m pipeline.refresh >> reports/refresh.log 2>&1
+
+The laws, holidays and dry days in `data/regions/` are not refreshed. Those need a person.
 
 The build writes `data/yenne.sqlite`, the database with every country, rule, store, opening time and area, and then exports `docs/data/` from it for the phones. `python3 -m pipeline.export` repeats only the export. To look inside:
 
@@ -63,6 +66,8 @@ The build writes `data/yenne.sqlite`, the database with every country, rule, sto
 
 | File | What it does |
 | --- | --- |
+| `pipeline/refresh.py`, `changes.py` | Collects everything again, and says what changed |
+| `pipeline/sources/official_lists.py` | Downloads the government lists |
 | `pipeline/entities.py` | `Store`, `OpeningHours`, `Area` and the rest |
 | `pipeline/database.py`, `export.py` | The database, and the app's files made from it |
 | `pipeline/mapped_stores.py`, `usual_hours.py` | Shared by Germany and New Zealand: stores from map tags, and hours for those that list none |

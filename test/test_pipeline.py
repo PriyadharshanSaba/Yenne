@@ -1,6 +1,7 @@
 """python3 -m unittest discover test"""
 import collections, json, os, pathlib, sys, tempfile, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from pipeline.changes import compare, suspicious_losses
 from pipeline.database import Database
 from pipeline.germany.store_rules import type_of
 from pipeline.germany.stores import with_station_shops_joined
@@ -12,6 +13,7 @@ from pipeline.new_zealand import store_rules as nz
 from pipeline.sources.opening_hours import parse_all
 from pipeline.entities import Area, Basis, CountryData, OpeningHours, Store, StoreType
 from pipeline.export import export, write_stores
+from pipeline.refresh import SOURCES, with_collected_line
 from pipeline.usual_hours import UsualHours
 
 LISTED = lambda week: OpeningHours(week, Basis.LISTED)
@@ -75,6 +77,28 @@ class India(unittest.TestCase):
         strong = Candidate("Jude Wine Shop", 12.9001, 77.6, "IN-KA", "official", 5)
         kept = merge([], [weak, strong], collections.Counter())
         self.assertEqual([(k.source, k.hours_text) for k in kept], [("official", "Mo-Su 10:00-22:00")])
+
+
+class Refresh(unittest.TestCase):
+    def kinds(self, old, new): return [(c.kind, c.detail) for c in compare(old, new)]
+    def test_nothing_changed(self):
+        twins = [store(), store(), store(50.0001)]
+        self.assertEqual(self.kinds(twins, twins[::-1]), [])
+    def test_changes(self):
+        for new, kinds in ((store(50.002), [("moved", "222 m")]), (store(name="Y"), [("renamed", "was X")]), (store(hours=LISTED("0-1440")), [("hours", "none -> 0-1440")]),
+                           (store(50.1), [("closed", ""), ("opened", "")]), (store(50.002, name="Y"), [("closed", ""), ("opened", "")])):
+            self.assertEqual(self.kinds([store()], [new]), kinds)
+    def test_a_moved_store_is_not_mistaken_for_its_neighbour(self):
+        old, new = [store(), store(50.001)], [store(50.0011)]
+        self.assertEqual([(c.kind, c.store.lat) for c in compare(old, new)], [("closed", 50.0)])
+    def test_losses(self):
+        self.assertEqual(suspicious_losses([store()] * 100, [store()] * 95), [])
+        self.assertEqual(suspicious_losses([store()] * 100, [store()] * 94), [("DE-HE", 100, 94)])
+        self.assertEqual(suspicious_losses([store()] * 5, [store()] * 2), [])
+        self.assertEqual(suspicious_losses([store()] * 2, []), [("DE-HE", 2, 0)])
+    def test_the_date_has_its_line(self):
+        text = (pathlib.Path(__file__).parent.parent / SOURCES).read_text()
+        self.assertIn("\nLast collected on X\n", with_collected_line(text, "Last collected on X"))
 
 
 class Storage(unittest.TestCase):

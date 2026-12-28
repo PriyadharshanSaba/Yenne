@@ -1,6 +1,10 @@
 # Where the data comes from
 
-Everything Yenne knows, country by country. Last collected on **26 December 2026**. The commands to collect it again are in [README.md](README.md).
+Everything Yenne knows, country by country.
+
+Last collected on **2026-12-26**: OpenStreetMap planet file of 2026-12-21 (New Zealand 2026-12-26); Overture release 2026-12-16.0; government lists of the same day.
+
+`python3 -m pipeline.refresh` collects it again and rewrites the line above. [README.md](README.md) says how.
 
 All of it is stored in `data/yenne.sqlite`. Each store there has a `source`: `osm`, `overture`, `official` (a government list), `nearby` (named as a landmark in a neighbour's address) or `added` (someone told us). `docs/data/` is only a copy cut up for phones.
 
@@ -15,9 +19,9 @@ All of it is stored in `data/yenne.sqlite`. Each store there has a `source`: `os
 
 | Source | What we take | Version | Licence |
 | --- | --- | --- | --- |
-| [OpenStreetMap](https://www.openstreetmap.org/copyright) | Stores, names, addresses, opening hours | see each country | ODbL 1.0 |
-| [Overture Maps](https://overturemaps.org), places | Stores that OpenStreetMap lacks | release 2026-12-16.0 | CDLA Permissive 2.0 |
-| Overture Maps, divisions | Borders of countries (simplified, about 2 km wide), and borders and names of states, cities and neighbourhoods | release 2026-12-16.0 | ODbL 1.0 |
+| [OpenStreetMap](https://www.openstreetmap.org/copyright) | Stores, names, addresses, opening hours | see above | ODbL 1.0 |
+| [Overture Maps](https://overturemaps.org), places | Stores that OpenStreetMap lacks | see above | CDLA Permissive 2.0 |
+| Overture Maps, divisions | Borders of countries (simplified, about 2 km wide), and borders and names of states, cities and neighbourhoods | see above | ODbL 1.0 |
 | World Magnetic Model 2025 | Compass correction, fitted for mid-2027 | WMM2025 | public domain |
 
 The ODbL asks two things: credit OpenStreetMap (the app's footer does), and offer a database made from it under the same licence. So anyone may ask for or reuse `data/yenne.sqlite` under the ODbL.
@@ -26,10 +30,10 @@ The ODbL asks two things: credit OpenStreetMap (the app's footer does), and offe
 
 | What | Source |
 | --- | --- |
-| Stores, whole country | OpenStreetMap, planet file of 21 December 2026 (`planet-261221.osm.pbf`). Overture places |
+| Stores, whole country | OpenStreetMap, from [Geofabrik](https://download.geofabrik.de/asia/india.html) when refreshed. Overture places |
 | Tamil Nadu | TASMAC's own list, through [tasmac-ledger](https://github.com/reclaimchennai/tasmac-ledger) (MIT, notice in `data/TASMAC-LICENSE`). Nothing else is used there |
 | Chhattisgarh | CSMCL's list, [excise.cg.nic.in](https://excise.cg.nic.in). Localities only, so positions are approximate |
-| Kerala | Bevco's outlet list, [bevco.in](https://bevco.in) |
+| Kerala | Bevco's outlet list, [bevco.in](https://bevco.in), through a copy in [bevco-app](https://github.com/sebukurian555/bevco-app). We found no licence there, and nobody promises to keep it current |
 | Karnataka | OpenStreetMap and Overture, plus landmarks checked by hand (`data/nearby-shops.json`) |
 | Told by people | `data/added-shops.json` |
 | Hours | OpenStreetMap for about 1 store in 100. Otherwise the state's permitted hours |
@@ -74,7 +78,7 @@ No sale in Bihar, Gujarat, Nagaland and Mizoram. National dry days: 26 January, 
 
 | What | Source |
 | --- | --- |
-| Stores | OpenStreetMap, planet file of 21 December 2026: supermarkets, drinks stores, liquor and wine shops, kiosks, convenience stores, petrol stations with a shop |
+| Stores | OpenStreetMap, from [Geofabrik](https://download.geofabrik.de/europe/germany.html) when refreshed: supermarkets, drinks stores, liquor and wine shops, kiosks, convenience stores, petrol stations with a shop |
 | Hours | OpenStreetMap for about 2 in 3 stores. For the rest, when at least 3 in 4 stores of the same brand, or of the same kind in that state, are open |
 | City, neighbourhood | Overture divisions |
 
@@ -91,7 +95,7 @@ The states' shop closing laws mostly cap what the listed hours already respect, 
 
 | What | Source |
 | --- | --- |
-| Stores | OpenStreetMap through the [Overpass API](https://overpass.kumi.systems), 26 December 2026. Bottle stores missing there: Overture places it is at least 80% sure of |
+| Stores | OpenStreetMap, from [Geofabrik](https://download.geofabrik.de/australia-oceania/new-zealand.html) when refreshed. Bottle stores missing there: Overture places it is at least 80% sure of |
 | Hours | OpenStreetMap for about 1 store in 3, otherwise the usual hours of similar stores. Always cut to the council's limits |
 | Council borders | Overture divisions. A few of its names are garbled, so `boundary` in `data/regions/nz.json` keeps its spelling |
 
